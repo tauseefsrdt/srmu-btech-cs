@@ -9,7 +9,7 @@ self.__SERVER_FILES_MANIFEST={
     "typedRoutes": false,
     "distDir": ".next",
     "cleanDistDir": true,
-    "assetPrefix": "/btech-cs",
+    "assetPrefix": "/engineering",
     "cacheMaxMemorySize": 52428800,
     "configOrigin": "next.config.ts",
     "useFileSystemPublicRoutes": true,
@@ -43,7 +43,7 @@ self.__SERVER_FILES_MANIFEST={
         256,
         384
       ],
-      "path": "/btech-cs/_next/image",
+      "path": "/engineering/_next/image",
       "loader": "default",
       "loaderFile": "",
       "domains": [],
@@ -78,7 +78,7 @@ self.__SERVER_FILES_MANIFEST={
       "maxInactiveAge": 60000,
       "pagesBufferLength": 5
     },
-    "basePath": "/btech-cs",
+    "basePath": "/engineering",
     "sassOptions": {},
     "trailingSlash": false,
     "i18n": null,
@@ -105,7 +105,7 @@ self.__SERVER_FILES_MANIFEST={
         "transform": "lodash/{{member}}"
       }
     },
-    "outputFileTracingRoot": "/home/tauseef/srmu-btech-cs",
+    "outputFileTracingRoot": "/home/tauseef/srmu-engineering",
     "enablePrerenderSourceMaps": true,
     "cacheComponents": false,
     "cacheLife": {
@@ -335,15 +335,15 @@ self.__SERVER_FILES_MANIFEST={
     "bundlePagesRouterDependencies": false,
     "configFileName": "next.config.ts",
     "skipTrailingSlashRedirect": true,
-    "repoRoot": "/home/tauseef/srmu-btech-cs",
+    "repoRoot": "/home/tauseef/srmu-engineering",
     "turbopack": {
-      "root": "/home/tauseef/srmu-btech-cs"
+      "root": "/home/tauseef/srmu-engineering"
     },
     "distDirRoot": ".next",
     "_originalRedirects": [
       {
         "source": "/",
-        "destination": "/btech-cs",
+        "destination": "/engineering",
         "basePath": false,
         "permanent": false
       },
@@ -354,7 +354,7 @@ self.__SERVER_FILES_MANIFEST={
       }
     ]
   },
-  "appDir": "/home/tauseef/srmu-btech-cs",
+  "appDir": "/home/tauseef/srmu-engineering",
   "relativeAppDir": "",
   "files": [
     ".next/package.json",

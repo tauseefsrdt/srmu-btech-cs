@@ -1,9 +1,10 @@
 import SiteHeader from '@/components/SiteHeader'
+import FormScrollHandler from '@/components/FormScrollHandler'
 import HeroSection from '@/components/sections/HeroSection'
-import SpecializationSection from '@/components/SpecializationSection'
+import BranchMatchSection from '@/components/sections/BranchMatchSection'
 import ScholarshipSection from '@/components/sections/ScholarshipSection'
 import ProgramsSection from '@/components/sections/ProgramsSection'
-import LtSection from '@/components/sections/LtSection'
+import LabsSection from '@/components/sections/LabsSection'
 import ResearchSection from '@/components/sections/ResearchSection'
 import RecruitersSection from '@/components/sections/RecruitersSection'
 import AlumniSection from '@/components/sections/AlumniSection'
@@ -15,13 +16,14 @@ import SiteFooter from '@/components/SiteFooter'
 export default function HomePage() {
   return (
     <>
+      <FormScrollHandler />
       <SiteHeader />
-      <main>
+      <main id="top">
         <HeroSection />
-        <SpecializationSection />
+        <BranchMatchSection />
         <ScholarshipSection />
         <ProgramsSection />
-        <LtSection />
+        <LabsSection />
         <ResearchSection />
         <RecruitersSection />
         <AlumniSection />

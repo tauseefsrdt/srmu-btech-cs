@@ -1,6 +1,6 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
-  basePath: "/btech-cs",
+  basePath: "/engineering",
   skipTrailingSlashRedirect: true,
   reactStrictMode: true,
   poweredByHeader: false,
@@ -8,11 +8,11 @@ const nextConfig = {
     return [
       {
         source: "/",
-        destination: "/btech-cs",
+        destination: "/engineering/",
         basePath: false,
         permanent: false,
       },
-   
+
       {
         source: "/thank_you",
         destination: "/thank-you",

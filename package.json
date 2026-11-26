@@ -4,9 +4,9 @@
   "version": "0.0.0",
   "type": "module",
   "scripts": {
-    "dev": "next dev -p 6062",
+    "dev": "next dev -p 6064",
     "build": "next build",
-    "start": "next start -p 6062",
+    "start": "next start -p 6064",
     "lint": "eslint ."
   },
   "dependencies": {

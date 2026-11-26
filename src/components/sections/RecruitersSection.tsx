@@ -1,60 +1,79 @@
 import { assetPath } from '@/utils/assetPath'
 
-export default function RecruitersSection() {
-  const recruiters = [
-    ['TCS', 'tcs'],
-    ['Accenture', 'accenture'],
-    ['Capgemini', 'capgemini'],
-    ['Cognizant', 'cognizant'],
-    ['Wipro', 'wipro'],
-    ['Infosys', 'infosys'],
-    ['HCLTech', 'hcl'],
-    ['Tech Mahindra', 'tech_mahindra'],
-    ['Deloitte', 'deloitte'],
-    ['IBM', 'ibm'],
-    ['SAP', 'sap'],
-    ['Coforge', 'coforge'],
-    ['Webkul', 'webkul'],
-    ['PlanetSpark', 'planetspark'],
-    ['vivo', 'vivo'],
-    ['SBI', 'sbi'],
-    ['Torrent Power', 'torrent-power'],
-    ['JBM Group', 'jbm'],
-  ]
+interface LogoItem {
+  src: string
+  alt: string
+  width: number
+  height: number
+}
 
-  const recruiterRows = [recruiters.slice(0, 10), recruiters.slice(10)]
+const row1: LogoItem[] = [
+  { src: '/images/rec/tcs.webp', alt: 'TCS', width: 251, height: 66 },
+  { src: '/images/rec/accenture.webp', alt: 'Accenture', width: 251, height: 66 },
+  { src: '/images/rec/capgemini.webp', alt: 'Capgemini', width: 230, height: 65 },
+  { src: '/images/rec/cognizant.webp', alt: 'Cognizant', width: 251, height: 66 },
+  { src: '/images/rec/wipro.webp', alt: 'Wipro', width: 230, height: 65 },
+  { src: '/images/rec/infosys.webp', alt: 'Infosys', width: 230, height: 65 },
+  { src: '/images/rec/hcl.webp', alt: 'HCLTech', width: 251, height: 66 },
+  { src: '/images/rec/tech_mahindra.webp', alt: 'Tech Mahindra', width: 230, height: 65 },
+  { src: '/images/rec/deloitte.webp', alt: 'Deloitte', width: 251, height: 66 },
+  { src: '/images/rec/ibm.webp', alt: 'IBM', width: 251, height: 66 },
+]
 
+const row2: LogoItem[] = [
+  { src: '/images/rec/sap.webp', alt: 'SAP', width: 230, height: 65 },
+  { src: '/images/rec/coforge.webp', alt: 'Coforge', width: 230, height: 65 },
+  { src: '/images/rec/webkul.webp', alt: 'Webkul', width: 230, height: 65 },
+  { src: '/images/rec/planetspark.webp', alt: 'PlanetSpark', width: 230, height: 65 },
+  { src: '/images/rec/vivo.webp', alt: 'vivo', width: 230, height: 65 },
+  { src: '/images/rec/sbi.webp', alt: 'SBI', width: 230, height: 65 },
+  { src: '/images/rec/torrent-power.webp', alt: 'Torrent Power', width: 230, height: 65 },
+  { src: '/images/rec/jbm.webp', alt: 'JBM Group', width: 230, height: 65 },
+]
+
+function MarqueeRow({ items, reverse }: { items: LogoItem[]; reverse?: boolean }) {
   return (
-    <section className="section recruiters-section" id="recruiters">
-      <div className="section-inner">
-        <span className="ey eyebrow">Our Recruiters</span>
+    <div className={reverse ? 'mq rev' : 'mq'}>
+      <div className="mt">
+        {[0, 1].map((dup) =>
+          items.map((logo) => (
+            <span key={`${dup}-${logo.alt}`}>
+              <img
+                src={assetPath(logo.src)}
+                alt={logo.alt}
+                width={logo.width}
+                height={logo.height}
+                decoding="async"
+              />
+            </span>
+          ))
+        )}
+      </div>
+    </div>
+  )
+}
+
+export default function RecruitersSection() {
+  return (
+    <section id="recruiters">
+      <div className="w">
+        <span className="ey">Our Recruiters</span>
         <h2>
           Companies that hire <span className="h2b y hy">from SRMU</span>
         </h2>
         <p className="sub">
-          250+ companies recruit from campus, including leading IT and technology firms.
+          250+ companies recruit from SRMU, and engineering graduates also join Indian Railways,
+          ISRO, DRDO, NTPC, BHEL and LMRC.
         </p>
       </div>
-      {recruiterRows.map((row, rowIndex) => (
-        <div
-          aria-label={rowIndex === 0 ? 'Recruiter logos' : 'More recruiter logos'}
-          className={`mq${rowIndex === 1 ? ' rev' : ''}`}
-          key={row[0][0]}
-        >
-          <div className="mt">
-            {[0, 1].map((copyIndex) =>
-              row.map(([name, image]) => (
-                <span aria-hidden={copyIndex === 1} key={`${copyIndex}-${name}`}>
-                  <img alt={name} loading="lazy" src={assetPath(`/images/companies/${image}.webp`)} />
-                </span>
-              )),
-            )}
-          </div>
-        </div>
-      ))}
-      <div className="section-inner">
-        <p className="src">
-          Recruiter names as listed by the SRMU Training &amp; Placement Department and student testimonials.
+
+      <MarqueeRow items={row1} />
+      <MarqueeRow items={row2} reverse />
+
+      <div className="w">
+        <p className="src sr">
+          Recruiter names as listed by the SRMU Training &amp; Placement Department and student
+          testimonials.
         </p>
       </div>
     </section>

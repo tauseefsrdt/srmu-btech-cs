@@ -10,14 +10,16 @@ export const viewport: Viewport = {
   themeColor: '#0c1a35',
   width: 'device-width',
   initialScale: 1,
+  viewportFit: 'cover',
 }
 
 export const metadata: Metadata = {
-  title: 'B.Tech CSE Admission 2027-28 | Computer Science at SRMU Lucknow',
+  title:
+    'B.Tech Admission 2027-28 | Civil, Mechanical, Electrical, ECE & Semiconductor Engineering at SRMU Lucknow',
   description:
-    'B.Tech CSE admissions 2027-28 at SRMU Lucknow. Explore Computer Science programs and scholarships.',
+    'Engineering admissions 2027-28 at SRMU Lucknow: B.Tech. with L&T in Civil, Mechanical, Electrical, Electronics & Communication and ECE (Semiconductor Design), lateral entry and M.Tech. Scholarships up to 100%*. Call 1800-102-6004.',
   icons: {
-    icon: assetPath('/logo/favicon.png'),
+    icon: assetPath('/images/favicon.png'),
   },
 }
 

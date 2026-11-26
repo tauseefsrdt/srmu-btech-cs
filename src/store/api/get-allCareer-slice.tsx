@@ -1,5 +1,5 @@
-import { createAsyncThunk, createSlice } from '@reduxjs/toolkit';
-import coreServicesApi from '../../components/interceptor/CoreServiceApi';
+import { createAsyncThunk, createSlice } from "@reduxjs/toolkit";
+import coreServicesApi from "../../components/interceptor/CoreServiceApi";
 
 interface allCareerType {
   allCareerData: [];
@@ -13,20 +13,17 @@ const initialState: allCareerType = {
   isError: null,
 };
 
-export const getAllCareer = createAsyncThunk<any, void, { rejectValue: string }>(
-  'getAllCareerData',
-  async (_, { rejectWithValue }) => {
-    try {
-      const response = await coreServicesApi.get(`api/crm/public/filteredCareerProgram/careers/btech-cs`);
-      return response.data;
-    } catch (error: any) {
-      return rejectWithValue(error.response?.data.message || 'An error occurred.');
-    }
-  },
-);
+export const getAllCareer = createAsyncThunk<any, void, { rejectValue: string }>("getAllCareerData", async (_, { rejectWithValue }) => {
+  try {
+    const response = await coreServicesApi.get(`api/crm/public/core/getAllActiveCareer`);
+    return response.data;
+  } catch (error: any) {
+    return rejectWithValue(error.response?.data.message || "An error occurred.");
+  }
+});
 
 const getAllCareerSlice = createSlice({
-  name: 'coreCareer-details',
+  name: "coreCareer-details",
   initialState,
   reducers: {
     resetAllCareer: (state) => {
@@ -45,7 +42,7 @@ const getAllCareerSlice = createSlice({
       })
       .addCase(getAllCareer.rejected, (state, action) => {
         state.isLoading = false;
-        state.isError = action.error.message || 'Something went wrong';
+        state.isError = action.error.message || "Something went wrong";
       });
   },
 });

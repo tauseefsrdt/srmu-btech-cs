@@ -1,5 +1,5 @@
-import { configureStore } from '@reduxjs/toolkit';
-import { RootReducer } from './root/RootReducer';
+import { configureStore } from "@reduxjs/toolkit";
+import { RootReducer } from "./root/RootReducer";
 
 export const appStore = () =>
   configureStore({

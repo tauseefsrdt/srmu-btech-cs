@@ -1,38 +1,37 @@
 import { assetPath } from '@/utils/assetPath'
 
-const links = [
+const navLinks = [
   ['Programs', '#programs'],
-  ['L&T Programs', '#lt'],
   ['Scholarships', '#scholarship'],
+  ['Labs', '#curriculum'],
   ['Recruiters', '#recruiters'],
   ['Alumni', '#alumni'],
   ['How to Apply', '#apply'],
-]
+] as const
 
-function SiteHeader() {
+export default function SiteHeader() {
   return (
-    <header className="site-header">
-      <a
-        className="brand"
-        href="#top"
-        aria-label="Shri Ramswaroop Memorial University (SRMU)"
-      >
-        <img src={assetPath('/logo/logo.webp')} alt="Shri Ramswaroop Memorial University" />
-      </a>
-      <nav className="main-nav" aria-label="Main navigation">
-        {links.map(([label, href]) => (
-          <a key={href} href={href}>
-            {label}
-          </a>
-        ))}
-      </nav>
-      <div className="header-actions">
-        <a className="header-phone" href="tel:18001026004">
+    <header className="hd">
+      <div className="w">
+        <a href="#top" aria-label="Shri Ramswaroop Memorial University (SRMU)">
+          <img
+            src={assetPath('/images/logo.webp')}
+            alt="Shri Ramswaroop Memorial University (SRMU) logo"
+            width={420}
+            height={72}
+          />
+        </a>
+        <nav aria-label="Primary">
+          {navLinks.map(([label, href]) => (
+            <a key={href} href={href}>
+              {label}
+            </a>
+          ))}
+        </nav>
+        <a className="cl" href="tel:18001026004">
           1800-102-6004
         </a>
       </div>
     </header>
   )
 }
-
-export default SiteHeader

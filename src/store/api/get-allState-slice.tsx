@@ -1,5 +1,5 @@
-import { createAsyncThunk, createSlice } from '@reduxjs/toolkit';
-import coreServicesApi from '../../components/interceptor/CoreServiceApi';
+import { createAsyncThunk, createSlice } from "@reduxjs/toolkit";
+import coreServicesApi from "../../components/interceptor/CoreServiceApi";
 
 interface allStateType {
   allStateData: [];
@@ -13,22 +13,17 @@ const initialState: allStateType = {
   isError: null,
 };
 
-export const getAllState = createAsyncThunk<any, void, { rejectValue: string }>(
-  'getAllStateData',
-  async (_, { rejectWithValue }) => {
-    try {
-      const response = await coreServicesApi.get(
-        `api/crm/public/core/getAllActiveState`,
-      );
-      return response.data;
-    } catch (error: any) {
-      return rejectWithValue(error.response?.data.message || 'An error occurred.');
-    }
-  },
-);
+export const getAllState = createAsyncThunk<any, void, { rejectValue: string }>("getAllStateData", async (_, { rejectWithValue }) => {
+  try {
+    const response = await coreServicesApi.get(`api/crm/public/core/getAllActiveState`);
+    return response.data;
+  } catch (error: any) {
+    return rejectWithValue(error.response?.data.message || "An error occurred.");
+  }
+});
 
 const getAllStateSlice = createSlice({
-  name: 'coreState-details',
+  name: "coreState-details",
   initialState,
   reducers: {
     resetAllState: (state) => {
@@ -47,7 +42,7 @@ const getAllStateSlice = createSlice({
       })
       .addCase(getAllState.rejected, (state, action) => {
         state.isLoading = false;
-        state.isError = action.error.message || 'Something went wrong';
+        state.isError = action.error.message || "Something went wrong";
       });
   },
 });

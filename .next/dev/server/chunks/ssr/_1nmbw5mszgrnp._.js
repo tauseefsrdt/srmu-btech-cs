@@ -29,13 +29,14 @@ var __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$utils$2f$assetPath$2e
 const viewport = {
     themeColor: '#0c1a35',
     width: 'device-width',
-    initialScale: 1
+    initialScale: 1,
+    viewportFit: 'cover'
 };
 const metadata = {
-    title: 'B.Tech CSE Admission 2027-28 | Computer Science at SRMU Lucknow',
-    description: 'B.Tech CSE admissions 2027-28 at SRMU Lucknow. Explore Computer Science programs and scholarships.',
+    title: 'B.Tech Admission 2027-28 | Civil, Mechanical, Electrical, ECE & Semiconductor Engineering at SRMU Lucknow',
+    description: 'Engineering admissions 2027-28 at SRMU Lucknow: B.Tech. with L&T in Civil, Mechanical, Electrical, Electronics & Communication and ECE (Semiconductor Design), lateral entry and M.Tech. Scholarships up to 100%*. Call 1800-102-6004.',
     icons: {
-        icon: (0, __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$utils$2f$assetPath$2e$ts__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__["assetPath"])('/logo/favicon.png')
+        icon: (0, __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$utils$2f$assetPath$2e$ts__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__["assetPath"])('/images/favicon.png')
     }
 };
 function RootLayout({ children }) {
@@ -46,24 +47,24 @@ function RootLayout({ children }) {
                 children: [
                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$rsc$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$src$2f$components$2f$GclidCapture$2e$tsx__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__["default"], {}, void 0, false, {
                         fileName: "[project]/src/app/layout.tsx",
-                        lineNumber: 33,
+                        lineNumber: 35,
                         columnNumber: 11
                     }, this),
                     children
                 ]
             }, void 0, true, {
                 fileName: "[project]/src/app/layout.tsx",
-                lineNumber: 32,
+                lineNumber: 34,
                 columnNumber: 9
             }, this)
         }, void 0, false, {
             fileName: "[project]/src/app/layout.tsx",
-            lineNumber: 31,
+            lineNumber: 33,
             columnNumber: 7
         }, this)
     }, void 0, false, {
         fileName: "[project]/src/app/layout.tsx",
-        lineNumber: 30,
+        lineNumber: 32,
         columnNumber: 5
     }, this);
 }
@@ -123,7 +124,7 @@ __turbopack_context__.s([
     "basePath",
     ()=>basePath
 ]);
-const envBasePath = process.env.NEXT_PUBLIC_BASE_PATH ?? '/btech-cs';
+const envBasePath = process.env.NEXT_PUBLIC_BASE_PATH ?? '/engineering';
 const basePath = envBasePath === '/' ? '' : envBasePath.startsWith('/') ? envBasePath.replace(/\/+$/, '') : `/${envBasePath.replace(/\/+$/, '')}`;
 function assetPath(path) {
     if (!path) return '';

@@ -229,7 +229,7 @@ __turbopack_context__.s([
     "basePath",
     ()=>basePath
 ]);
-const envBasePath = process.env.NEXT_PUBLIC_BASE_PATH ?? '/btech-cs';
+const envBasePath = process.env.NEXT_PUBLIC_BASE_PATH ?? '/engineering';
 const basePath = envBasePath === '/' ? '' : envBasePath.startsWith('/') ? envBasePath.replace(/\/+$/, '') : `/${envBasePath.replace(/\/+$/, '')}`;
 function assetPath(path) {
     if (!path) return '';

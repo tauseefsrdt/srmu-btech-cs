@@ -1,5 +1,5 @@
-import { createAsyncThunk, createSlice } from '@reduxjs/toolkit';
-import coreServicesApi from '../../components/interceptor/CoreServiceApi';
+import { createAsyncThunk, createSlice } from "@reduxjs/toolkit";
+import coreServicesApi from "../../components/interceptor/CoreServiceApi";
 
 interface ProgramType {
   getProgramDataByCareerId: [];
@@ -13,22 +13,17 @@ const initialState: ProgramType = {
   isError: null,
 };
 
-export const getAllProgramByCareerId = createAsyncThunk<any | string, any>(
-  'getProgram-byCareerId',
-  async (CareerId, { rejectWithValue }) => {
-    try {
-      const response = await coreServicesApi.get(
-        `api/crm/public/filteredCareerProgram/program/btech-cs/${CareerId}`,
-      );
-      return response.data;
-    } catch (error: any) {
-      return rejectWithValue(error.response?.data.message || 'An error occurred.');
-    }
-  },
-);
+export const getAllProgramByCareerId = createAsyncThunk<any | string, any>("getProgram-byCareerId", async (CareerId, { rejectWithValue }) => {
+  try {
+    const response = await coreServicesApi.get(`api/crm/public/core/getAllActiveProgram/${CareerId}`);
+    return response.data;
+  } catch (error: any) {
+    return rejectWithValue(error.response?.data.message || "An error occurred.");
+  }
+});
 
 const getAllProgramByCareerIdSlice = createSlice({
-  name: 'get-AllProgram-byCareerId',
+  name: "get-AllProgram-byCareerId",
   initialState,
   reducers: {
     resetProgramDataByCareerId: (state) => {
@@ -47,7 +42,7 @@ const getAllProgramByCareerIdSlice = createSlice({
       })
       .addCase(getAllProgramByCareerId.rejected, (state, action) => {
         state.isLoading = false;
-        state.isError = action.error.message || 'Something went wrong';
+        state.isError = action.error.message || "Something went wrong";
       });
   },
 });

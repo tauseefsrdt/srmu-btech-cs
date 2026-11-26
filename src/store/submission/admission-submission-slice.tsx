@@ -1,7 +1,7 @@
-import { createAsyncThunk, createSlice } from '@reduxjs/toolkit';
-import toast from 'react-hot-toast';
-import { getMessageAfterColon } from '../../utils/getErrorMessage';
-import { rmqApi } from '../../components/interceptor/RMQServiceApi';
+import { createAsyncThunk, createSlice } from "@reduxjs/toolkit";
+import toast from "react-hot-toast";
+import { getMessageAfterColon } from "../../utils/getErrorMessage";
+import { rmqApi } from "../../components/interceptor/RMQServiceApi";
 
 interface initialStateType {
   isLoading: boolean;
@@ -13,23 +13,23 @@ interface initialStateType {
 const initialState: initialStateType = {
   isLoading: true,
   isError: null,
-  resetAction: '',
-  responseOfAdmissions: '',
+  resetAction: "",
+  responseOfAdmissions: "",
 };
 
 export const submissionForAdmission = createAsyncThunk<any, any>(
-  'admision-submision',
+  "admision-submision",
   async (value, { rejectWithValue }) => {
-    const response = rmqApi.post('/rmq/v1/internalLeadCapture', value);
+    const response =  rmqApi.post("/rmq/v1/internalLeadCapture", value);
     toast.promise(response, {
-      loading: 'Loading',
+      loading: "Loading",
       error: (e: any) => {
         // Extract the error message dynamically from response
         const message = e.response?.data?.error;
-        const errorMessage = getMessageAfterColon(message) || 'Error occurred while submitting';
+        const errorMessage = getMessageAfterColon(message) || "Error occurred while submitting";
         return errorMessage;
       },
-      success: 'Admission Form has been submitted successfully',
+      success: "Admission Form has been submitted successfully"
     });
     return response
       .then((res) => {
@@ -39,15 +39,15 @@ export const submissionForAdmission = createAsyncThunk<any, any>(
         console.error(e.message);
         return rejectWithValue(e.message);
       });
-  },
+  }
 );
 
 const submissionAdmissionSlice = createSlice({
-  name: 'admission-submission',
+  name: "admission-submission",
   initialState,
   reducers: {
     resetResponseofAdmission: (state) => {
-      state.responseOfAdmissions = '';
+      state.responseOfAdmissions = "";
     },
     takeActionForAdmissionFormFields: (state, action) => {
       state.resetAction = action.payload;
@@ -63,7 +63,7 @@ const submissionAdmissionSlice = createSlice({
         state.responseOfAdmissions = action.payload;
       })
       .addCase(submissionForAdmission.rejected, (state, action) => {
-        state.isError = action.error.message || 'error occured';
+        state.isError = action.error.message || "error occured";
       });
   },
 });

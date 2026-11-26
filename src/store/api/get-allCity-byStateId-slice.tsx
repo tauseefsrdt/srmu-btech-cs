@@ -1,5 +1,5 @@
-import { createAsyncThunk, createSlice } from '@reduxjs/toolkit';
-import coreServicesApi from '../../components/interceptor/CoreServiceApi';
+import { createAsyncThunk, createSlice } from "@reduxjs/toolkit";
+import coreServicesApi from "../../components/interceptor/CoreServiceApi";
 
 interface StateType {
   getCityDataByStateId: [];
@@ -13,22 +13,17 @@ const initialState: StateType = {
   isError: null,
 };
 
-export const getAllCityByStateId = createAsyncThunk<any | string, any>(
-  'getCity-byId',
-  async (StateId, { rejectWithValue }) => {
-    try {
-      const response = await coreServicesApi.get(
-        `api/crm/public/core/getAllActiveCityByStateId/${StateId}`,
-      );
-      return response.data;
-    } catch (error: any) {
-      return rejectWithValue(error.response?.data.message || 'An error occurred.');
-    }
-  },
-);
+export const getAllCityByStateId = createAsyncThunk<any | string, any>("getCity-byId", async (StateId, { rejectWithValue }) => {
+  try {
+    const response = await coreServicesApi.get(`api/crm/public/core/getAllActiveCityByStateId/${StateId}`);
+    return response.data;
+  } catch (error: any) {
+    return rejectWithValue(error.response?.data.message || "An error occurred.");
+  }
+});
 
 const getAllCityByStateIdSlice = createSlice({
-  name: 'get-AllStateByid',
+  name: "get-AllStateByid",
   initialState,
   reducers: {
     resetCityDataByStateId: (state) => {
@@ -47,7 +42,7 @@ const getAllCityByStateIdSlice = createSlice({
       })
       .addCase(getAllCityByStateId.rejected, (state, action) => {
         state.isLoading = false;
-        state.isError = action.error.message || 'Something went wrong';
+        state.isError = action.error.message || "Something went wrong";
       });
   },
 });

@@ -3,20 +3,20 @@
   "pages404": true,
   "appType": "app",
   "caseSensitive": false,
-  "basePath": "/btech-cs",
+  "basePath": "/engineering",
   "redirects": [
     {
       "source": "/",
-      "destination": "/btech-cs",
+      "destination": "/engineering",
       "basePath": false,
       "statusCode": 307,
-      "regex": "^(?!/btech-cs/_next)/(?:/)?$"
+      "regex": "^(?!/engineering/_next)/(?:/)?$"
     },
     {
-      "source": "/btech-cs/thank_you",
-      "destination": "/btech-cs/thank-you",
+      "source": "/engineering/thank_you",
+      "destination": "/engineering/thank-you",
       "statusCode": 307,
-      "regex": "^(?!/btech-cs/_next)/btech-cs/thank_you(?:/)?$"
+      "regex": "^(?!/engineering/_next)/engineering/thank_you(?:/)?$"
     }
   ],
   "headers": [],

@@ -1,7 +1,7 @@
-import { createAsyncThunk, createSlice } from '@reduxjs/toolkit';
-import toast from 'react-hot-toast';
-import { getMessageAfterColon } from '../../utils/getErrorMessage';
-import { rmqApi } from '../../components/interceptor/RMQServiceApi';
+import { createAsyncThunk, createSlice } from "@reduxjs/toolkit";
+import toast from "react-hot-toast";
+import { getMessageAfterColon } from "../../utils/getErrorMessage";
+import { rmqApi } from "../../components/interceptor/RMQServiceApi";
 
 interface initialStateType {
   isLoading: boolean;
@@ -13,21 +13,22 @@ interface initialStateType {
 const initialState: initialStateType = {
   isLoading: true,
   isError: null,
-  resetAction: '',
-  responseOfLaw: '',
+  resetAction: "",
+  responseOfLaw: "",
 };
 
 export const submissionForLaw = createAsyncThunk<any, any>(
-  'law-submision',
+  "law-submision",
   async (value, { rejectWithValue }) => {
-    const response = rmqApi.post('/rmq/v1/internalLeadCapture', value);
+  const response = rmqApi.post("/rmq/v1/internalLeadCapture", value);
     toast.promise(response, {
-      loading: 'Loading',
-      success: 'Enquiry has been Successfully Sent!',
+      loading: "Loading",
+      success: "Enquiry has been Successfully Sent!",
       error: (e: any) => {
         // Extract the error message dynamically from response
         const message = e.response?.data?.error;
-        const errorMessage = getMessageAfterColon(message) || 'Error occurred while submitting';
+        const errorMessage =
+          getMessageAfterColon(message) || "Error occurred while submitting";
         return errorMessage;
       },
     });
@@ -39,15 +40,15 @@ export const submissionForLaw = createAsyncThunk<any, any>(
         console.error(e.message);
         return rejectWithValue(e.message);
       });
-  },
+  }
 );
 
 const submissionLawSlice = createSlice({
-  name: 'law-submission',
+  name: "law-submission",
   initialState,
   reducers: {
     resetResponseofLaw: (state) => {
-      state.responseOfLaw = '';
+      state.responseOfLaw = "";
     },
     takeActionForLawFormFields: (state, action) => {
       state.resetAction = action.payload;
@@ -63,12 +64,13 @@ const submissionLawSlice = createSlice({
         state.responseOfLaw = action.payload;
       })
       .addCase(submissionForLaw.rejected, (state, action) => {
-        state.isError = action.error.message || 'error occured';
+        state.isError = action.error.message || "error occured";
       });
   },
 });
 
-export const { resetResponseofLaw, takeActionForLawFormFields } = submissionLawSlice.actions;
+export const { resetResponseofLaw, takeActionForLawFormFields } =
+  submissionLawSlice.actions;
 export const submissionForLawReducer = submissionLawSlice.reducer;
 
 //createEnquiryForLaw

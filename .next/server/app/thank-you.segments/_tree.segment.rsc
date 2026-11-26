@@ -1,4 +1,4 @@
-:HL["/btech-cs/_next/static/chunks/0qcs3_2mxrwhq.css","style"]
+:HL["/engineering/_next/static/chunks/3tcbkhesiig-o.css","style"]
 2:[["children",{"s":"__PAGE__","h":160}]]
 1:[["children",{"s":"thank-you","h":96,"c":"$Q2"}]]
-0:{"b":"OScj6m78P7Z9FAmzS_rBQ","t":{"t":{"s":"","h":80,"c":"$Q1"}}}
+0:{"b":"GMDsh5QTF5NR2kpUVlYcW","t":{"t":{"s":"","h":80,"c":"$Q1"}}}

@@ -1,7 +1,7 @@
-import { createAsyncThunk, createSlice } from '@reduxjs/toolkit';
-import toast from 'react-hot-toast';
-import { getMessageAfterColon } from '../../utils/getErrorMessage';
-import coreServicesApi from '../../components/interceptor/CoreServiceApi';
+import { createAsyncThunk, createSlice } from "@reduxjs/toolkit";
+import toast from "react-hot-toast";
+import { getMessageAfterColon } from "../../utils/getErrorMessage";
+import coreServicesApi from "../../components/interceptor/CoreServiceApi";
 interface initialStateType {
   isLoading: boolean;
   isError: string | null;
@@ -12,23 +12,24 @@ interface initialStateType {
 const initialState: initialStateType = {
   isLoading: true,
   isError: null,
-  resetAction: '',
-  responseOfSendWhatsappMsgToSalesrep: '',
+  resetAction: "",
+  responseOfSendWhatsappMsgToSalesrep: "",
 };
 
 export const sendWhatsappMsgToSalesrep = createAsyncThunk<any, any>(
-  'whatsapp/whatsappToSalesrep',
+  "whatsapp/whatsappToSalesrep",
   async (leadCaptureId, { rejectWithValue }) => {
     const response = coreServicesApi.post(
-      `api/crm/public/sendWhatsappMessage/salesrep/${leadCaptureId}`,
+      `api/crm/public/sendWhatsappMessage/salesrep/${leadCaptureId}`
     );
     toast.promise(response, {
-      loading: 'Loading',
+      loading: "Loading",
       success: null,
       error: (e: any) => {
         // Extract the error message dynamically from response
         const message = e.response?.data?.error;
-        const errorMessage = getMessageAfterColon(message) || 'Error occurred while submitting';
+        const errorMessage =
+          getMessageAfterColon(message) || "Error occurred while submitting";
         return errorMessage;
       },
     });
@@ -40,15 +41,15 @@ export const sendWhatsappMsgToSalesrep = createAsyncThunk<any, any>(
         console.error(e.message);
         return rejectWithValue(e.message);
       });
-  },
+  }
 );
 
 const sendWhatsappMsgToSalesrepSlice = createSlice({
-  name: 'sendWhatsappMsgToSalesrep',
+  name: "sendWhatsappMsgToSalesrep",
   initialState,
   reducers: {
     resetResponseofSendWhatsappMsgToSalesrep: (state) => {
-      state.responseOfSendWhatsappMsgToSalesrep = '';
+      state.responseOfSendWhatsappMsgToSalesrep = "";
     },
     takeActionForSendWhatsappMsgToSalesrepFormFields: (state, action) => {
       state.resetAction = action.payload;
@@ -64,7 +65,7 @@ const sendWhatsappMsgToSalesrepSlice = createSlice({
         state.responseOfSendWhatsappMsgToSalesrep = action.payload;
       })
       .addCase(sendWhatsappMsgToSalesrep.rejected, (state, action) => {
-        state.isError = action.error.message || 'error occured';
+        state.isError = action.error.message || "error occured";
       });
   },
 });
@@ -73,6 +74,7 @@ export const {
   resetResponseofSendWhatsappMsgToSalesrep,
   takeActionForSendWhatsappMsgToSalesrepFormFields,
 } = sendWhatsappMsgToSalesrepSlice.actions;
-export const SendWhatsappMsgToSalesrepReducer = sendWhatsappMsgToSalesrepSlice.reducer;
+export const SendWhatsappMsgToSalesrepReducer =
+  sendWhatsappMsgToSalesrepSlice.reducer;
 
 //sendWhatsappMsgToSalesrep

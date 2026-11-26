@@ -1,17 +1,17 @@
-import { createSlice } from '@reduxjs/toolkit';
+import { createSlice } from "@reduxjs/toolkit";
 
 interface uiState {
   isSentOtp: boolean;
   isOtpValue: any;
-  //   resetOtp: any;
+//   resetOtp: any;
 }
 const initialState: uiState = {
   isSentOtp: false,
-  isOtpValue: '',
-  //   resetOtp: "",
+  isOtpValue: "",
+//   resetOtp: "",
 };
 const uiSlice = createSlice({
-  name: 'ui',
+  name: "ui",
   initialState,
   reducers: {
     onIsSentOtp: (state) => {
@@ -20,6 +20,7 @@ const uiSlice = createSlice({
     onResetOtpInput: (state) => {
       state.isSentOtp = false;
     },
+  
   },
 });
 export const UiSliceActions = uiSlice.actions;

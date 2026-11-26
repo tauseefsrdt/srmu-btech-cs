@@ -10,9 +10,9 @@ import { getAllProgramByCareerId, resetProgramDataByCareerId } from '@/store/api
 import { getAllState } from '@/store/api/get-allState-slice'
 import { submissionForAdmission } from '@/store/submission/admission-submission-slice'
 import { getStoredGclid } from '@/utils/gclid'
-import { basePath } from '@/utils/assetPath'
 
 interface SelectFieldProps {
+  id: string
   name: string
   label: string
   value: string
@@ -24,10 +24,22 @@ interface SelectFieldProps {
   disabled?: boolean
 }
 
-function SelectField({ name, label, value, loading, error, options, onChange, onRetry, disabled }: SelectFieldProps) {
+function SelectField({
+  id,
+  name,
+  label,
+  value,
+  loading,
+  error,
+  options,
+  onChange,
+  onRetry,
+  disabled,
+}: SelectFieldProps) {
   return (
     <div className="form-field">
       <select
+        id={id}
         aria-label={label}
         name={name}
         value={value}
@@ -36,7 +48,7 @@ function SelectField({ name, label, value, loading, error, options, onChange, on
         required
       >
         <option value="">
-          {loading ? <span style={{ color: "#000" }}> {label} </span> : error ? `Unable to load ${label.toLowerCase()}` : label}
+          {loading ? `Loading ${label.toLowerCase()}...` : error ? `Unable to load ${label.toLowerCase()}` : label}
         </option>
         {options.map((opt, idx) => (
           <option key={`${opt.value ?? idx}-${idx}`} value={opt.value}>
@@ -46,7 +58,10 @@ function SelectField({ name, label, value, loading, error, options, onChange, on
       </select>
       {error && (
         <p className="form-error" role="alert">
-          {error} <button type="button" onClick={onRetry}>Retry</button>
+          {error}{' '}
+          <button type="button" onClick={onRetry}>
+            Retry
+          </button>
         </p>
       )}
     </div>
@@ -60,7 +75,6 @@ export default function AdmissionsForm() {
   const careersState = useSelector((s: RootState) => s.getAllCareerData)
   const citiesState = useSelector((s: RootState) => s.getAllCityByStateId)
   const programsState = useSelector((s: RootState) => s.getAllProgramByCareerIdData)
-  const submissionState = useSelector((s: RootState) => s.createEnquiryForAddmission)
 
   const states = Array.isArray(statesState?.allStateData) ? statesState.allStateData : []
   const careers = Array.isArray(careersState?.allCareerData) ? careersState.allCareerData : []
@@ -73,6 +87,7 @@ export default function AdmissionsForm() {
   const programLoading = Boolean(programsState?.isLoading)
   const [isSubmitting, setIsSubmitting] = useState(false)
   const [submitError, setSubmitError] = useState<string | null>(null)
+  const [gclid, setGclid] = useState('')
 
   const stateError = statesState?.isError ?? null
   const careerError = careersState?.isError ?? null
@@ -87,6 +102,7 @@ export default function AdmissionsForm() {
   useEffect(() => {
     void dispatch(getAllState())
     void dispatch(getAllCareer())
+    setGclid(getStoredGclid() || '')
   }, [dispatch])
 
   const handleCareerChange = (id: string) => {
@@ -132,116 +148,140 @@ export default function AdmissionsForm() {
         const errorPayload = result.payload as string | undefined
         setSubmitError(errorPayload || (result.error?.message ?? 'Error submitting enquiry'))
       }
-    } catch (err: any) {
-      setSubmitError(err?.message || 'Error submitting enquiry')
+    } catch (err: unknown) {
+      const message = err instanceof Error ? err.message : 'Error submitting enquiry'
+      setSubmitError(message)
     } finally {
       setIsSubmitting(false)
     }
   }
 
   return (
-    <aside className="enquiry-card fc hx-f" id="form">
-      <h2 className="fh">Admissions Open 2027‑28</h2>
-      <p className="uf-s">Get scholarship details and a free call with an admissions expert.</p>
+    <div className="fc hx-f uf" id="form">
+      <div id="fm">
+        <span className="fh">Admissions Open 2027‑28</span>
+        <p className="uf-s">Get scholarship details and a free call with an admissions expert.</p>
 
-      <form className="enquiry-form" onSubmit={handleSubmit}>
-        <input aria-label="Your name" autoComplete="name" name="name" placeholder="Name" required />
-        <input aria-label="Email address" autoComplete="email" name="email" placeholder="Email" required type="email" />
-        <input
-          aria-label="Mobile number"
-          autoComplete="tel-national"
-          inputMode="numeric"
-          maxLength={10}
-          name="phone"
-          pattern="[0-9]{10}"
-          placeholder="Phone"
-          required
-          type="tel"
-        />
-
-        <div className="form-select-row">
-          <SelectField
-            name="career"
-            label="Program Type"
-            value={careerId}
-            loading={careerLoading}
-            error={careerError}
-            options={careers.map((c: any) => ({
-              value: c.academicCareerId ?? c.id,
-              label: c.description ?? c.name,
-            }))}
-            onChange={handleCareerChange}
-            onRetry={() => void dispatch(getAllCareer())}
+        <form onSubmit={handleSubmit}>
+          <input
+            type="hidden"
+            name="gclid_field"
+            value={gclid}
+            readOnly
           />
-          <SelectField
-            name="program"
-            label="Program"
-            value={programId}
-            disabled={!careerId}
-            loading={programLoading}
-            error={programError}
-            options={programs.map((p: any) => ({
-              value: p.academicProgramId ?? p.id,
-              label: p.name ?? p.description,
-            }))}
-            onChange={setProgramId}
-            onRetry={() => void dispatch(getAllProgramByCareerId(careerId))}
+          <input
+            id="nm"
+            aria-label="Your name"
+            autoComplete="name"
+            name="name"
+            placeholder="Name"
+            required
           />
-        </div>
-
-        <div className="form-select-row">
-          <SelectField
-            name="state"
-            label="State"
-            value={stateId}
-            loading={stateLoading}
-            error={stateError}
-            options={states.map((s: any) => ({
-              value: s.coreStateId ?? s.id ?? s.stateId,
-              label: s.name ?? s.description,
-            }))}
-            onChange={handleStateChange}
-            onRetry={() => void dispatch(getAllState())}
+          <input
+            id="em"
+            aria-label="Email address"
+            autoComplete="email"
+            name="email"
+            placeholder="Email"
+            required
+            type="email"
           />
-          <SelectField
-            name="city"
-            label="City"
-            value={cityId}
-            disabled={!stateId}
-            loading={cityLoading}
-            error={cityError}
-            options={cities.map((c: any) => ({
-              value: c.coreCityId ?? c.id ?? c.cityId,
-              label: c.name ?? c.description,
-            }))}
-            onChange={setCityId}
-            onRetry={() => void dispatch(getAllCityByStateId(stateId))}
+          <input
+            id="ph"
+            aria-label="Mobile number"
+            autoComplete="tel-national"
+            inputMode="numeric"
+            maxLength={10}
+            name="phone"
+            pattern="[0-9]{10}"
+            placeholder="Phone"
+            required
+            type="tel"
           />
-        </div>
 
-        <label className="form-consent cb">
-          <input defaultChecked name="consent" required type="checkbox" />
-          <span>
-            I authorise SRMU and its representatives to Call, SMS, Email or WhatsApp me about its
-            programmes and offers. This consent overrides any registration for DNC / NDNC.
-          </span>
-        </label>
+          <div className="f2">
+            <SelectField
+              id="pt"
+              name="career"
+              label="Program Type"
+              value={careerId}
+              loading={careerLoading}
+              error={careerError}
+              options={careers.map((c: any) => ({
+                value: c.academicCareerId ?? c.id,
+                label: c.description ?? c.name,
+              }))}
+              onChange={handleCareerChange}
+              onRetry={() => void dispatch(getAllCareer())}
+            />
+            <SelectField
+              id="pr"
+              name="program"
+              label="Program"
+              value={programId}
+              disabled={!careerId}
+              loading={programLoading}
+              error={programError}
+              options={programs.map((p: any) => ({
+                value: p.academicProgramId ?? p.id,
+                label: p.name ?? p.description,
+              }))}
+              onChange={setProgramId}
+              onRetry={() => void dispatch(getAllProgramByCareerId(careerId))}
+            />
+          </div>
 
-        {submitError && (
-          <p className="form-submit-error" role="alert">
-            {submitError}
-          </p>
-        )}
+          <div className="f2">
+            <SelectField
+              id="st"
+              name="state"
+              label="State"
+              value={stateId}
+              loading={stateLoading}
+              error={stateError}
+              options={states.map((s: any) => ({
+                value: s.coreStateId ?? s.id ?? s.stateId,
+                label: s.name ?? s.description,
+              }))}
+              onChange={handleStateChange}
+              onRetry={() => void dispatch(getAllState())}
+            />
+            <SelectField
+              id="ct"
+              name="city"
+              label="City"
+              value={cityId}
+              disabled={!stateId}
+              loading={cityLoading}
+              error={cityError}
+              options={cities.map((c: any) => ({
+                value: c.coreCityId ?? c.id ?? c.cityId,
+                label: c.name ?? c.description,
+              }))}
+              onChange={setCityId}
+              onRetry={() => void dispatch(getAllCityByStateId(stateId))}
+            />
+          </div>
 
-        <button className="button b" disabled={isSubmitting} type="submit">
-          {isSubmitting ? 'Submitting...' : 'Apply Now'} <span aria-hidden="true">→</span>
-        </button>
-      </form>
+          <label className="cb" htmlFor="cs">
+            <input id="cs" defaultChecked name="consent" required type="checkbox" />
+            <span>
+              I authorise SRMU and its representatives to Call, SMS, Email or WhatsApp me about its
+              programmes and offers. This consent overrides any registration for DNC / NDNC.
+            </span>
+          </label>
 
-      <p className="form-phone">
-        Our counsellor will call you shortly. Or call <a href="tel:18001026004">1800-102-6004</a>
-      </p>
-    </aside>
+          {submitError && (
+            <p className="form-submit-error" role="alert">
+              {submitError}
+            </p>
+          )}
+
+          <button className="b" disabled={isSubmitting} type="submit">
+            {isSubmitting ? 'Submitting...' : 'Apply Now'}
+          </button>
+        </form>
+      </div>
+    </div>
   )
 }
-
