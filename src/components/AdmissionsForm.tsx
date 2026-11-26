@@ -1,6 +1,7 @@
 'use client'
 
 import { useEffect, useState, type FormEvent } from 'react'
+import { useRouter } from 'next/navigation'
 import { useDispatch, useSelector } from 'react-redux'
 import type { AppDispatch, RootState } from '@/store'
 import { getAllCareer } from '@/store/api/get-allCareer-slice'
@@ -53,6 +54,7 @@ function SelectField({ name, label, value, loading, error, options, onChange, on
 }
 
 export default function AdmissionsForm() {
+  const router = useRouter()
   const dispatch = useDispatch<AppDispatch>()
   const statesState = useSelector((s: RootState) => s.getAllStateData)
   const careersState = useSelector((s: RootState) => s.getAllCareerData)
@@ -69,13 +71,13 @@ export default function AdmissionsForm() {
   const careerLoading = Boolean(careersState?.isLoading)
   const cityLoading = Boolean(citiesState?.isLoading)
   const programLoading = Boolean(programsState?.isLoading)
-  const isSubmitting = Boolean(submissionState?.isLoading)
+  const [isSubmitting, setIsSubmitting] = useState(false)
+  const [submitError, setSubmitError] = useState<string | null>(null)
 
   const stateError = statesState?.isError ?? null
   const careerError = careersState?.isError ?? null
   const cityError = citiesState?.isError ?? null
   const programError = programsState?.isError ?? null
-  const submitError = submissionState?.isError ?? null
 
   const [careerId, setCareerId] = useState('')
   const [programId, setProgramId] = useState('')
@@ -106,22 +108,34 @@ export default function AdmissionsForm() {
     const form = new FormData(e.currentTarget)
     const get = (key: string) => String(form.get(key) ?? '').trim()
 
-    const result = await dispatch(
-      submissionForAdmission({
-        name: get('name'),
-        email: get('email'),
-        phone: get('phone'),
-        academicCareerId: get('career'),
-        academicProgramId: get('program'),
-        coreStateId: get('state'),
-        coreCityId: get('city'),
-        leadSourceId: new URLSearchParams(window.location.search).get('utm_campaign') ?? 94,
-        gclid_field: getStoredGclid(),
-      })
-    )
+    setIsSubmitting(true)
+    setSubmitError(null)
 
-    if (submissionForAdmission.fulfilled.match(result)) {
-      window.location.assign(`${basePath}/thank-you?submitted=1`)
+    try {
+      const result = await dispatch(
+        submissionForAdmission({
+          name: get('name'),
+          email: get('email'),
+          phone: get('phone'),
+          academicCareerId: get('career'),
+          academicProgramId: get('program'),
+          coreStateId: get('state'),
+          coreCityId: get('city'),
+          leadSourceId: new URLSearchParams(window.location.search).get('utm_campaign') ?? 94,
+          gclid_field: getStoredGclid(),
+        })
+      )
+
+      if (submissionForAdmission.fulfilled.match(result)) {
+        router.push('/thank-you?submitted=1')
+      } else {
+        const errorPayload = result.payload as string | undefined
+        setSubmitError(errorPayload || (result.error?.message ?? 'Error submitting enquiry'))
+      }
+    } catch (err: any) {
+      setSubmitError(err?.message || 'Error submitting enquiry')
+    } finally {
+      setIsSubmitting(false)
     }
   }
 

@@ -8,6 +8,7 @@ __turbopack_context__.s([
 ]);
 var __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__ = __turbopack_context__.i("[project]/node_modules/next/dist/compiled/react/jsx-dev-runtime.js [app-client] (ecmascript)");
 var __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$index$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__ = __turbopack_context__.i("[project]/node_modules/next/dist/compiled/react/index.js [app-client] (ecmascript)");
+var __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$navigation$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__ = __turbopack_context__.i("[project]/node_modules/next/navigation.js [app-client] (ecmascript)");
 var __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$react$2d$redux$2f$dist$2f$react$2d$redux$2e$mjs__$5b$app$2d$client$5d$__$28$ecmascript$29$__ = __turbopack_context__.i("[project]/node_modules/react-redux/dist/react-redux.mjs [app-client] (ecmascript)");
 var __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$store$2f$api$2f$get$2d$allCareer$2d$slice$2e$tsx__$5b$app$2d$client$5d$__$28$ecmascript$29$__ = __turbopack_context__.i("[project]/src/store/api/get-allCareer-slice.tsx [app-client] (ecmascript)");
 var __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$store$2f$api$2f$get$2d$allCity$2d$byStateId$2d$slice$2e$tsx__$5b$app$2d$client$5d$__$28$ecmascript$29$__ = __turbopack_context__.i("[project]/src/store/api/get-allCity-byStateId-slice.tsx [app-client] (ecmascript)");
@@ -19,6 +20,7 @@ var __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$utils$2f$assetPath$2e
 ;
 var _s = __turbopack_context__.k.signature();
 'use client';
+;
 ;
 ;
 ;
@@ -53,12 +55,12 @@ function SelectField({ name, label, value, loading, error, options, onChange, on
                             ]
                         }, void 0, true, {
                             fileName: "[project]/src/components/AdmissionsForm.tsx",
-                            lineNumber: 38,
+                            lineNumber: 39,
                             columnNumber: 22
                         }, this) : error ? `Unable to load ${label.toLowerCase()}` : label
                     }, void 0, false, {
                         fileName: "[project]/src/components/AdmissionsForm.tsx",
-                        lineNumber: 37,
+                        lineNumber: 38,
                         columnNumber: 9
                     }, this),
                     options.map((opt, idx)=>/*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("option", {
@@ -66,13 +68,13 @@ function SelectField({ name, label, value, loading, error, options, onChange, on
                             children: opt.label
                         }, `${opt.value ?? idx}-${idx}`, false, {
                             fileName: "[project]/src/components/AdmissionsForm.tsx",
-                            lineNumber: 41,
+                            lineNumber: 42,
                             columnNumber: 11
                         }, this))
                 ]
             }, void 0, true, {
                 fileName: "[project]/src/components/AdmissionsForm.tsx",
-                lineNumber: 29,
+                lineNumber: 30,
                 columnNumber: 7
             }, this),
             error && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
@@ -87,25 +89,26 @@ function SelectField({ name, label, value, loading, error, options, onChange, on
                         children: "Retry"
                     }, void 0, false, {
                         fileName: "[project]/src/components/AdmissionsForm.tsx",
-                        lineNumber: 48,
+                        lineNumber: 49,
                         columnNumber: 19
                     }, this)
                 ]
             }, void 0, true, {
                 fileName: "[project]/src/components/AdmissionsForm.tsx",
-                lineNumber: 47,
+                lineNumber: 48,
                 columnNumber: 9
             }, this)
         ]
     }, void 0, true, {
         fileName: "[project]/src/components/AdmissionsForm.tsx",
-        lineNumber: 28,
+        lineNumber: 29,
         columnNumber: 5
     }, this);
 }
 _c = SelectField;
 function AdmissionsForm() {
     _s();
+    const router = (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$navigation$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["useRouter"])();
     const dispatch = (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$react$2d$redux$2f$dist$2f$react$2d$redux$2e$mjs__$5b$app$2d$client$5d$__$28$ecmascript$29$__["useDispatch"])();
     const statesState = (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$react$2d$redux$2f$dist$2f$react$2d$redux$2e$mjs__$5b$app$2d$client$5d$__$28$ecmascript$29$__["useSelector"])({
         "AdmissionsForm.useSelector[statesState]": (s)=>s.getAllStateData
@@ -130,12 +133,12 @@ function AdmissionsForm() {
     const careerLoading = Boolean(careersState?.isLoading);
     const cityLoading = Boolean(citiesState?.isLoading);
     const programLoading = Boolean(programsState?.isLoading);
-    const isSubmitting = Boolean(submissionState?.isLoading);
+    const [isSubmitting, setIsSubmitting] = (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$index$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["useState"])(false);
+    const [submitError, setSubmitError] = (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$index$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["useState"])(null);
     const stateError = statesState?.isError ?? null;
     const careerError = careersState?.isError ?? null;
     const cityError = citiesState?.isError ?? null;
     const programError = programsState?.isError ?? null;
-    const submitError = submissionState?.isError ?? null;
     const [careerId, setCareerId] = (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$index$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["useState"])('');
     const [programId, setProgramId] = (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$index$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["useState"])('');
     const [stateId, setStateId] = (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$index$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["useState"])('');
@@ -164,19 +167,30 @@ function AdmissionsForm() {
         e.preventDefault();
         const form = new FormData(e.currentTarget);
         const get = (key)=>String(form.get(key) ?? '').trim();
-        const result = await dispatch((0, __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$store$2f$submission$2f$admission$2d$submission$2d$slice$2e$tsx__$5b$app$2d$client$5d$__$28$ecmascript$29$__["submissionForAdmission"])({
-            name: get('name'),
-            email: get('email'),
-            phone: get('phone'),
-            academicCareerId: get('career'),
-            academicProgramId: get('program'),
-            coreStateId: get('state'),
-            coreCityId: get('city'),
-            leadSourceId: new URLSearchParams(window.location.search).get('utm_campaign') ?? 94,
-            gclid_field: (0, __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$utils$2f$gclid$2e$ts__$5b$app$2d$client$5d$__$28$ecmascript$29$__["getStoredGclid"])()
-        }));
-        if (__TURBOPACK__imported__module__$5b$project$5d2f$src$2f$store$2f$submission$2f$admission$2d$submission$2d$slice$2e$tsx__$5b$app$2d$client$5d$__$28$ecmascript$29$__["submissionForAdmission"].fulfilled.match(result)) {
-            window.location.assign(`${__TURBOPACK__imported__module__$5b$project$5d2f$src$2f$utils$2f$assetPath$2e$ts__$5b$app$2d$client$5d$__$28$ecmascript$29$__["basePath"]}/thank-you?submitted=1`);
+        setIsSubmitting(true);
+        setSubmitError(null);
+        try {
+            const result = await dispatch((0, __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$store$2f$submission$2f$admission$2d$submission$2d$slice$2e$tsx__$5b$app$2d$client$5d$__$28$ecmascript$29$__["submissionForAdmission"])({
+                name: get('name'),
+                email: get('email'),
+                phone: get('phone'),
+                academicCareerId: get('career'),
+                academicProgramId: get('program'),
+                coreStateId: get('state'),
+                coreCityId: get('city'),
+                leadSourceId: new URLSearchParams(window.location.search).get('utm_campaign') ?? 94,
+                gclid_field: (0, __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$utils$2f$gclid$2e$ts__$5b$app$2d$client$5d$__$28$ecmascript$29$__["getStoredGclid"])()
+            }));
+            if (__TURBOPACK__imported__module__$5b$project$5d2f$src$2f$store$2f$submission$2f$admission$2d$submission$2d$slice$2e$tsx__$5b$app$2d$client$5d$__$28$ecmascript$29$__["submissionForAdmission"].fulfilled.match(result)) {
+                window.location.assign(`${__TURBOPACK__imported__module__$5b$project$5d2f$src$2f$utils$2f$assetPath$2e$ts__$5b$app$2d$client$5d$__$28$ecmascript$29$__["basePath"]}/thank-you?submitted=1`);
+            } else {
+                const errorPayload = result.payload;
+                setSubmitError(errorPayload || (result.error?.message ?? 'Error submitting enquiry'));
+            }
+        } catch (err) {
+            setSubmitError(err?.message || 'Error submitting enquiry');
+        } finally{
+            setIsSubmitting(false);
         }
     };
     return /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("aside", {
@@ -188,7 +202,7 @@ function AdmissionsForm() {
                 children: "Admissions Open 2027‑28"
             }, void 0, false, {
                 fileName: "[project]/src/components/AdmissionsForm.tsx",
-                lineNumber: 130,
+                lineNumber: 144,
                 columnNumber: 7
             }, this),
             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
@@ -196,7 +210,7 @@ function AdmissionsForm() {
                 children: "Get scholarship details and a free call with an admissions expert."
             }, void 0, false, {
                 fileName: "[project]/src/components/AdmissionsForm.tsx",
-                lineNumber: 131,
+                lineNumber: 145,
                 columnNumber: 7
             }, this),
             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("form", {
@@ -211,7 +225,7 @@ function AdmissionsForm() {
                         required: true
                     }, void 0, false, {
                         fileName: "[project]/src/components/AdmissionsForm.tsx",
-                        lineNumber: 134,
+                        lineNumber: 148,
                         columnNumber: 9
                     }, this),
                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("input", {
@@ -223,7 +237,7 @@ function AdmissionsForm() {
                         type: "email"
                     }, void 0, false, {
                         fileName: "[project]/src/components/AdmissionsForm.tsx",
-                        lineNumber: 135,
+                        lineNumber: 149,
                         columnNumber: 9
                     }, this),
                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("input", {
@@ -238,7 +252,7 @@ function AdmissionsForm() {
                         type: "tel"
                     }, void 0, false, {
                         fileName: "[project]/src/components/AdmissionsForm.tsx",
-                        lineNumber: 136,
+                        lineNumber: 150,
                         columnNumber: 9
                     }, this),
                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -258,7 +272,7 @@ function AdmissionsForm() {
                                 onRetry: ()=>void dispatch((0, __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$store$2f$api$2f$get$2d$allCareer$2d$slice$2e$tsx__$5b$app$2d$client$5d$__$28$ecmascript$29$__["getAllCareer"])())
                             }, void 0, false, {
                                 fileName: "[project]/src/components/AdmissionsForm.tsx",
-                                lineNumber: 149,
+                                lineNumber: 163,
                                 columnNumber: 11
                             }, this),
                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(SelectField, {
@@ -276,13 +290,13 @@ function AdmissionsForm() {
                                 onRetry: ()=>void dispatch((0, __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$store$2f$api$2f$get$2d$allprogram$2d$byCareerId$2d$slice$2e$tsx__$5b$app$2d$client$5d$__$28$ecmascript$29$__["getAllProgramByCareerId"])(careerId))
                             }, void 0, false, {
                                 fileName: "[project]/src/components/AdmissionsForm.tsx",
-                                lineNumber: 162,
+                                lineNumber: 176,
                                 columnNumber: 11
                             }, this)
                         ]
                     }, void 0, true, {
                         fileName: "[project]/src/components/AdmissionsForm.tsx",
-                        lineNumber: 148,
+                        lineNumber: 162,
                         columnNumber: 9
                     }, this),
                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -302,7 +316,7 @@ function AdmissionsForm() {
                                 onRetry: ()=>void dispatch((0, __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$store$2f$api$2f$get$2d$allState$2d$slice$2e$tsx__$5b$app$2d$client$5d$__$28$ecmascript$29$__["getAllState"])())
                             }, void 0, false, {
                                 fileName: "[project]/src/components/AdmissionsForm.tsx",
-                                lineNumber: 179,
+                                lineNumber: 193,
                                 columnNumber: 11
                             }, this),
                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(SelectField, {
@@ -320,13 +334,13 @@ function AdmissionsForm() {
                                 onRetry: ()=>void dispatch((0, __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$store$2f$api$2f$get$2d$allCity$2d$byStateId$2d$slice$2e$tsx__$5b$app$2d$client$5d$__$28$ecmascript$29$__["getAllCityByStateId"])(stateId))
                             }, void 0, false, {
                                 fileName: "[project]/src/components/AdmissionsForm.tsx",
-                                lineNumber: 192,
+                                lineNumber: 206,
                                 columnNumber: 11
                             }, this)
                         ]
                     }, void 0, true, {
                         fileName: "[project]/src/components/AdmissionsForm.tsx",
-                        lineNumber: 178,
+                        lineNumber: 192,
                         columnNumber: 9
                     }, this),
                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("label", {
@@ -339,20 +353,20 @@ function AdmissionsForm() {
                                 type: "checkbox"
                             }, void 0, false, {
                                 fileName: "[project]/src/components/AdmissionsForm.tsx",
-                                lineNumber: 209,
+                                lineNumber: 223,
                                 columnNumber: 11
                             }, this),
                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
                                 children: "I authorise SRMU and its representatives to Call, SMS, Email or WhatsApp me about its programmes and offers. This consent overrides any registration for DNC / NDNC."
                             }, void 0, false, {
                                 fileName: "[project]/src/components/AdmissionsForm.tsx",
-                                lineNumber: 210,
+                                lineNumber: 224,
                                 columnNumber: 11
                             }, this)
                         ]
                     }, void 0, true, {
                         fileName: "[project]/src/components/AdmissionsForm.tsx",
-                        lineNumber: 208,
+                        lineNumber: 222,
                         columnNumber: 9
                     }, this),
                     submitError && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
@@ -361,7 +375,7 @@ function AdmissionsForm() {
                         children: submitError
                     }, void 0, false, {
                         fileName: "[project]/src/components/AdmissionsForm.tsx",
-                        lineNumber: 217,
+                        lineNumber: 231,
                         columnNumber: 11
                     }, this),
                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("button", {
@@ -376,19 +390,19 @@ function AdmissionsForm() {
                                 children: "→"
                             }, void 0, false, {
                                 fileName: "[project]/src/components/AdmissionsForm.tsx",
-                                lineNumber: 223,
+                                lineNumber: 237,
                                 columnNumber: 58
                             }, this)
                         ]
                     }, void 0, true, {
                         fileName: "[project]/src/components/AdmissionsForm.tsx",
-                        lineNumber: 222,
+                        lineNumber: 236,
                         columnNumber: 9
                     }, this)
                 ]
             }, void 0, true, {
                 fileName: "[project]/src/components/AdmissionsForm.tsx",
-                lineNumber: 133,
+                lineNumber: 147,
                 columnNumber: 7
             }, this),
             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
@@ -400,24 +414,25 @@ function AdmissionsForm() {
                         children: "1800-102-6004"
                     }, void 0, false, {
                         fileName: "[project]/src/components/AdmissionsForm.tsx",
-                        lineNumber: 228,
+                        lineNumber: 242,
                         columnNumber: 55
                     }, this)
                 ]
             }, void 0, true, {
                 fileName: "[project]/src/components/AdmissionsForm.tsx",
-                lineNumber: 227,
+                lineNumber: 241,
                 columnNumber: 7
             }, this)
         ]
     }, void 0, true, {
         fileName: "[project]/src/components/AdmissionsForm.tsx",
-        lineNumber: 129,
+        lineNumber: 143,
         columnNumber: 5
     }, this);
 }
-_s(AdmissionsForm, "9Eboe16Md7i6uND4eRHyibQwToQ=", false, function() {
+_s(AdmissionsForm, "AbBM5X6aCLtKF1SkJPBu7x0Aa90=", false, function() {
     return [
+        __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$navigation$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["useRouter"],
         __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$react$2d$redux$2f$dist$2f$react$2d$redux$2e$mjs__$5b$app$2d$client$5d$__$28$ecmascript$29$__["useDispatch"],
         __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$react$2d$redux$2f$dist$2f$react$2d$redux$2e$mjs__$5b$app$2d$client$5d$__$28$ecmascript$29$__["useSelector"],
         __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$react$2d$redux$2f$dist$2f$react$2d$redux$2e$mjs__$5b$app$2d$client$5d$__$28$ecmascript$29$__["useSelector"],
