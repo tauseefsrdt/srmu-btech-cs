@@ -4,6 +4,7 @@ import '@/App.css'
 import './ThankYouPage.css'
 import ReduxProvider from '@/components/ReduxProvider'
 import GclidCapture from '@/components/GclidCapture'
+import { assetPath } from '@/utils/assetPath'
 
 export const viewport: Viewport = {
   themeColor: '#0c1a35',
@@ -16,7 +17,7 @@ export const metadata: Metadata = {
   description:
     'B.Tech CSE admissions 2027-28 at SRMU Lucknow. Explore Computer Science programs and scholarships.',
   icons: {
-    icon: '/logo/favicon.png',
+    icon: assetPath('/logo/favicon.png'),
   },
 }
 
