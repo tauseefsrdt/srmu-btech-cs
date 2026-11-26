@@ -1,0 +1,73 @@
+/* [project]/src/index.css [app-client] (css) */
+:root {
+  color: #1b2438;
+  font-synthesis: none;
+  text-rendering: optimizelegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  --navy: #0f4a84;
+  --navy-dark: #001f3d;
+  --red: #b3202a;
+  --red-dark: #8f1720;
+  --gold: #ffc107;
+  --gold-dark: #e6ac00;
+  --ink: #14284e;
+  --ink2: #0c1a35;
+  --sand: #f6f1e9;
+  --paper: #fffdf9;
+  --white: #fff;
+  --card: #fff;
+  --tx: #1b2438;
+  --muted: #5d6678;
+  --mut: #5d6678;
+  --line: #e6dfd2;
+  --bd: #e6dfd2;
+  --hl: #b3202a;
+  --navy-t: #14284e;
+  --tint: #eef3fb;
+  --g1: #d3e0f6;
+  --g2: #f1ebe0;
+  --g3: #f4cfc9;
+  --display: "Playfair Display", Georgia, serif;
+  background: #fffdf9;
+  font-family: Poppins, system-ui, sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  min-width: 320px;
+  scroll-padding-top: 70px;
+}
+
+body {
+  min-width: 320px;
+  margin: 0;
+}
+
+button, input, select {
+  font: inherit;
+}
+
+button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible {
+  outline-offset: 3px;
+  outline: 3px solid #ffc107bf;
+}
+
+::selection {
+  background: #ffc1074d;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, :before, :after {
+    scroll-behavior: auto !important;
+    transition-duration: .01ms !important;
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+  }
+}
+
+/*# sourceMappingURL=src_index_css_1igg3k2-ikub5._.single.css.map*/

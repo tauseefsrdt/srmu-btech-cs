@@ -1,3 +1,5 @@
+import { assetPath } from '@/utils/assetPath'
+
 const links = [
   ['Programs', '#programs'],
   ['L&T Programs', '#lt'],
@@ -15,7 +17,7 @@ function SiteHeader() {
         href="#top"
         aria-label="Shri Ramswaroop Memorial University (SRMU)"
       >
-        <img src="/logo/logo.webp" alt="Shri Ramswaroop Memorial University" />
+        <img src={assetPath('/logo/logo.webp')} alt="Shri Ramswaroop Memorial University" />
       </a>
       <nav className="main-nav" aria-label="Main navigation">
         {links.map(([label, href]) => (

@@ -1,104 +1,121 @@
-import { useState, type FormEvent } from 'react'
+'use client'
 
-export interface SelectOption {
-  value: string
-  label: string
-}
+import { useEffect, useState, type FormEvent } from 'react'
+import { useDispatch, useSelector } from 'react-redux'
+import type { AppDispatch, RootState } from '../store'
+import { getAllCareer } from '../store/api/get-allCareer-slice'
+import { getAllCityByStateId, resetCityDataByStateId } from '../store/api/get-allCity-byStateId-slice'
+import { getAllProgramByCareerId, resetProgramDataByCareerId } from '../store/api/get-allprogram-byCareerId-slice'
+import { getAllState } from '../store/api/get-allState-slice'
+import { submissionForAdmission } from '../store/submission/admission-submission-slice'
+import { getStoredGclid } from '../utils/gclid'
 
-export interface AdmissionFormValues {
+interface SelectFieldProps {
   name: string
-  email: string
-  phone: string
-  academicCareerId: string
-  academicProgramId: string
-  coreStateId: string
-  coreCityId: string
+  label: string
+  value: string
+  loading: boolean
+  error: string | null
+  options: { value: string | number; label: string }[]
+  onChange: (val: string) => void
+  onRetry: () => void
+  disabled?: boolean
 }
 
-interface AdmissionsFormProps {
-  careers: SelectOption[]
-  programs: SelectOption[]
-  states: SelectOption[]
-  cities: SelectOption[]
-  isSubmitting: boolean
-  submitError: string | null
-  careerLoading: boolean
-  programLoading: boolean
-  stateLoading: boolean
-  cityLoading: boolean
-  careerError: string | null
-  programError: string | null
-  stateError: string | null
-  cityError: string | null
-  onCareerChange: (careerId: string) => void
-  onStateChange: (stateId: string) => void
-  onRetryCareers: () => void
-  onRetryPrograms: (careerId: string) => void
-  onRetryStates: () => void
-  onRetryCities: (stateId: string) => void
-  onSubmit: (values: AdmissionFormValues) => Promise<void>
+function SelectField({ name, label, value, loading, error, options, onChange, onRetry, disabled }: SelectFieldProps) {
+  return (
+    <div className="form-field">
+      <select
+        aria-label={label}
+        name={name}
+        value={value}
+        disabled={disabled || loading || options.length === 0}
+        onChange={(e) => onChange(e.target.value)}
+        required
+      >
+        <option value="">
+          {loading ? `Loading ${label.toLowerCase()}...` : error ? `Unable to load ${label.toLowerCase()}` : label}
+        </option>
+        {options.map((opt) => (
+          <option key={opt.value} value={opt.value}>
+            {opt.label}
+          </option>
+        ))}
+      </select>
+      {error && (
+        <p className="form-error" role="alert">
+          {error} <button type="button" onClick={onRetry}>Retry</button>
+        </p>
+      )}
+    </div>
+  )
 }
 
-const getFieldValue = (data: FormData, name: string): string =>
-  String(data.get(name) ?? '').trim()
+export default function AdmissionsForm() {
+  const dispatch = useDispatch<AppDispatch>()
+  const { allStateData: states, isLoading: stateLoading, isError: stateError } = useSelector((s: RootState) => s.getAllStateData)
+  const { allCareerData: careers, isLoading: careerLoading, isError: careerError } = useSelector((s: RootState) => s.getAllCareerData)
+  const { getCityDataByStateId: cities, isLoading: cityLoading, isError: cityError } = useSelector((s: RootState) => s.getAllCityByStateId)
+  const { getProgramDataByCareerId: programs, isLoading: programLoading, isError: programError } = useSelector((s: RootState) => s.getAllProgramByCareerIdData)
+  const { isLoading: isSubmitting, isError: submitError } = useSelector((s: RootState) => s.createEnquiryForAddmission)
 
-function AdmissionsForm({
-  careers,
-  programs,
-  states,
-  cities,
-  isSubmitting,
-  submitError,
-  careerLoading,
-  programLoading,
-  stateLoading,
-  cityLoading,
-  careerError,
-  programError,
-  stateError,
-  cityError,
-  onCareerChange,
-  onStateChange,
-  onRetryCareers,
-  onRetryPrograms,
-  onRetryStates,
-  onRetryCities,
-  onSubmit,
-}: AdmissionsFormProps) {
   const [careerId, setCareerId] = useState('')
   const [programId, setProgramId] = useState('')
   const [stateId, setStateId] = useState('')
   const [cityId, setCityId] = useState('')
 
-  async function handleSubmit(event: FormEvent<HTMLFormElement>) {
-    event.preventDefault()
-    const data = new FormData(event.currentTarget)
+  useEffect(() => {
+    void dispatch(getAllState())
+    void dispatch(getAllCareer())
+  }, [dispatch])
 
-    await onSubmit({
-      name: getFieldValue(data, 'name'),
-      email: getFieldValue(data, 'email'),
-      phone: getFieldValue(data, 'phone'),
-      academicCareerId: getFieldValue(data, 'career'),
-      academicProgramId: getFieldValue(data, 'program'),
-      coreStateId: getFieldValue(data, 'state'),
-      coreCityId: getFieldValue(data, 'city'),
-    })
+  const handleCareerChange = (id: string) => {
+    setCareerId(id)
+    setProgramId('')
+    dispatch(resetProgramDataByCareerId())
+    if (id) void dispatch(getAllProgramByCareerId(id))
+  }
+
+  const handleStateChange = (id: string) => {
+    setStateId(id)
+    setCityId('')
+    dispatch(resetCityDataByStateId())
+    if (id) void dispatch(getAllCityByStateId(id))
+  }
+
+  const handleSubmit = async (e: FormEvent<HTMLFormElement>) => {
+    e.preventDefault()
+    const form = new FormData(e.currentTarget)
+    const get = (key: string) => String(form.get(key) ?? '').trim()
+
+    const result = await dispatch(
+      submissionForAdmission({
+        name: get('name'),
+        email: get('email'),
+        phone: get('phone'),
+        academicCareerId: get('career'),
+        academicProgramId: get('program'),
+        coreStateId: get('state'),
+        coreCityId: get('city'),
+        leadSourceId: new URLSearchParams(window.location.search).get('utm_campaign') ?? 94,
+        gclid_field: getStoredGclid(),
+      })
+    )
+
+    if (submissionForAdmission.fulfilled.match(result)) {
+      const basePath = import.meta.env.BASE_URL.replace(/\/+$/, '')
+      window.location.assign(`${basePath}/thank-you?submitted=1`)
+    }
   }
 
   return (
     <aside className="enquiry-card fc hx-f" id="form">
       <h2 className="fh">Admissions Open 2027‑28</h2>
       <p className="uf-s">Get scholarship details and a free call with an admissions expert.</p>
+
       <form className="enquiry-form" onSubmit={handleSubmit}>
         <input aria-label="Your name" autoComplete="name" name="name" placeholder="Name" required />
-        <input
-          aria-label="Email address"
-          autoComplete="email"
-          name="email"
-          placeholder="Email"
-          required
-          type="email"
-        />
+        <input aria-label="Email address" autoComplete="email" name="email" placeholder="Email" required type="email" />
         <input
           aria-label="Mobile number"
           autoComplete="tel-national"
@@ -110,117 +127,55 @@ function AdmissionsForm({
           required
           type="tel"
         />
+
         <div className="form-select-row">
-          <div className="form-field">
-            <select
-              aria-label="Program type"
-              disabled={careerLoading || careers.length === 0}
-              name="career"
-              onChange={(event) => {
-                const nextCareerId = event.target.value
-                setCareerId(nextCareerId)
-                setProgramId('')
-                onCareerChange(nextCareerId)
-              }}
-              required
-              value={careerId}
-            >
-              <option value="">
-                {careerLoading ? 'Loading program types...' : careerError ? 'Unable to load program types' : 'Program Type'}
-              </option>
-              {careers.map((career) => (
-                <option key={career.value} value={career.value}>
-                  {career.label}
-                </option>
-              ))}
-            </select>
-            {careerError && (
-              <p className="form-error" role="alert">
-                {careerError} <button onClick={onRetryCareers} type="button">Retry</button>
-              </p>
-            )}
-          </div>
-          <div className="form-field">
-            <select
-              aria-label="Program"
-              disabled={!careerId || programLoading || programs.length === 0}
-              name="program"
-              onChange={(event) => setProgramId(event.target.value)}
-              required
-              value={programId}
-            >
-              <option value="">
-                {programLoading ? 'Loading programs...' : programError ? 'Unable to load programs' : 'Program'}
-              </option>
-              {programs.map((program) => (
-                <option key={program.value} value={program.value}>
-                  {program.label}
-                </option>
-              ))}
-            </select>
-            {programError && (
-              <p className="form-error" role="alert">
-                {programError}{' '}
-                <button onClick={() => onRetryPrograms(careerId)} type="button">Retry</button>
-              </p>
-            )}
-          </div>
+          <SelectField
+            name="career"
+            label="Program Type"
+            value={careerId}
+            loading={careerLoading}
+            error={careerError}
+            options={careers.map((c) => ({ value: c.academicCareerId, label: c.description }))}
+            onChange={handleCareerChange}
+            onRetry={() => void dispatch(getAllCareer())}
+          />
+          <SelectField
+            name="program"
+            label="Program"
+            value={programId}
+            disabled={!careerId}
+            loading={programLoading}
+            error={programError}
+            options={programs.map((p) => ({ value: p.academicProgramId, label: p.name }))}
+            onChange={setProgramId}
+            onRetry={() => void dispatch(getAllProgramByCareerId(careerId))}
+          />
         </div>
+
         <div className="form-select-row">
-          <div className="form-field">
-            <select
-              aria-label="State"
-              disabled={stateLoading || states.length === 0}
-              name="state"
-              onChange={(event) => {
-                const nextStateId = event.target.value
-                setStateId(nextStateId)
-                setCityId('')
-                onStateChange(nextStateId)
-              }}
-              required
-              value={stateId}
-            >
-              <option value="">
-                {stateLoading ? 'Loading states...' : stateError ? 'Unable to load states' : 'State'}
-              </option>
-              {states.map((state) => (
-                <option key={state.value} value={state.value}>
-                  {state.label}
-                </option>
-              ))}
-            </select>
-            {stateError && (
-              <p className="form-error" role="alert">
-                {stateError} <button onClick={onRetryStates} type="button">Retry</button>
-              </p>
-            )}
-          </div>
-          <div className="form-field">
-            <select
-              aria-label="City"
-              disabled={!stateId || cityLoading || cities.length === 0}
-              name="city"
-              onChange={(event) => setCityId(event.target.value)}
-              required
-              value={cityId}
-            >
-              <option value="">
-                {cityLoading ? 'Loading cities...' : cityError ? 'Unable to load cities' : 'City'}
-              </option>
-              {cities.map((city) => (
-                <option key={city.value} value={city.value}>
-                  {city.label}
-                </option>
-              ))}
-            </select>
-            {cityError && (
-              <p className="form-error" role="alert">
-                {cityError} <button onClick={() => onRetryCities(stateId)} type="button">Retry</button>
-              </p>
-            )}
-          </div>
+          <SelectField
+            name="state"
+            label="State"
+            value={stateId}
+            loading={stateLoading}
+            error={stateError}
+            options={states.map((s) => ({ value: s.coreStateId, label: s.name }))}
+            onChange={handleStateChange}
+            onRetry={() => void dispatch(getAllState())}
+          />
+          <SelectField
+            name="city"
+            label="City"
+            value={cityId}
+            disabled={!stateId}
+            loading={cityLoading}
+            error={cityError}
+            options={cities.map((c) => ({ value: c.coreCityId, label: c.name }))}
+            onChange={setCityId}
+            onRetry={() => void dispatch(getAllCityByStateId(stateId))}
+          />
         </div>
+
         <label className="form-consent cb">
           <input defaultChecked name="consent" required type="checkbox" />
           <span>
@@ -228,20 +183,21 @@ function AdmissionsForm({
             programmes and offers. This consent overrides any registration for DNC / NDNC.
           </span>
         </label>
+
         {submitError && (
           <p className="form-submit-error" role="alert">
             {submitError}
           </p>
         )}
+
         <button className="button b" disabled={isSubmitting} type="submit">
           {isSubmitting ? 'Submitting...' : 'Apply Now'} <span aria-hidden="true">→</span>
         </button>
       </form>
+
       <p className="form-phone">
         Our counsellor will call you shortly. Or call <a href="tel:18001026004">1800-102-6004</a>
       </p>
     </aside>
   )
 }
-
-export default AdmissionsForm
