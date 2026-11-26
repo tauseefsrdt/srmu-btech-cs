@@ -42,7 +42,20 @@ function SelectField({ name, label, value, loading, error, options, onChange, on
                 children: [
                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("option", {
                         value: "",
-                        children: loading ? `Loading ${label.toLowerCase()}...` : error ? `Unable to load ${label.toLowerCase()}` : label
+                        children: loading ? /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
+                            style: {
+                                color: "#000"
+                            },
+                            children: [
+                                " ",
+                                label,
+                                " "
+                            ]
+                        }, void 0, true, {
+                            fileName: "[project]/src/components/AdmissionsForm.tsx",
+                            lineNumber: 38,
+                            columnNumber: 22
+                        }, this) : error ? `Unable to load ${label.toLowerCase()}` : label
                     }, void 0, false, {
                         fileName: "[project]/src/components/AdmissionsForm.tsx",
                         lineNumber: 37,

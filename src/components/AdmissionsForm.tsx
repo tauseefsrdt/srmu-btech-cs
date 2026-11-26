@@ -35,7 +35,7 @@ function SelectField({ name, label, value, loading, error, options, onChange, on
         required
       >
         <option value="">
-          {loading ? `Loading ${label.toLowerCase()}...` : error ? `Unable to load ${label.toLowerCase()}` : label}
+          {loading ? <span style={{ color: "#000" }}> {label} </span> : error ? `Unable to load ${label.toLowerCase()}` : label}
         </option>
         {options.map((opt, idx) => (
           <option key={`${opt.value ?? idx}-${idx}`} value={opt.value}>
