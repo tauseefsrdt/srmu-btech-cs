@@ -1,8 +1,6 @@
 'use client'
 
-import { useDispatch, useSelector } from 'react-redux'
-import type { AppDispatch, RootState } from '@/store'
-import { selectProgram } from '@/store/uiSlice'
+import { useState } from 'react'
 
 const programs = [
   {
@@ -43,8 +41,7 @@ const programs = [
 ]
 
 export default function ProgramsSection() {
-  const dispatch = useDispatch<AppDispatch>()
-  const selectedProgram = useSelector((state: RootState) => state.ui.selectedProgram)
+  const [selectedProgram, setSelectedProgram] = useState(0)
   const program = programs[selectedProgram]
 
   return (
@@ -66,7 +63,7 @@ export default function ProgramsSection() {
                 className={selectedProgram === index ? 'on' : ''}
                 id={`program-tab-${index}`}
                 key={item.title}
-                onClick={() => dispatch(selectProgram(index))}
+                onClick={() => setSelectedProgram(index)}
                 role="tab"
                 type="button"
               >

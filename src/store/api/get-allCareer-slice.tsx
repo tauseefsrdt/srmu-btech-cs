@@ -17,7 +17,7 @@ export const getAllCareer = createAsyncThunk<any, void, { rejectValue: string }>
   'getAllCareerData',
   async (_, { rejectWithValue }) => {
     try {
-      const response = await coreServicesApi.get(`api/crm/public/core/getAllActiveCareer`);
+      const response = await coreServicesApi.get(`api/crm/public/filteredCareerProgram/careers/btech-cs`);
       return response.data;
     } catch (error: any) {
       return rejectWithValue(error.response?.data.message || 'An error occurred.');

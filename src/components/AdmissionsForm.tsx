@@ -2,13 +2,14 @@
 
 import { useEffect, useState, type FormEvent } from 'react'
 import { useDispatch, useSelector } from 'react-redux'
-import type { AppDispatch, RootState } from '../store'
-import { getAllCareer } from '../store/api/get-allCareer-slice'
-import { getAllCityByStateId, resetCityDataByStateId } from '../store/api/get-allCity-byStateId-slice'
-import { getAllProgramByCareerId, resetProgramDataByCareerId } from '../store/api/get-allprogram-byCareerId-slice'
-import { getAllState } from '../store/api/get-allState-slice'
-import { submissionForAdmission } from '../store/submission/admission-submission-slice'
-import { getStoredGclid } from '../utils/gclid'
+import type { AppDispatch, RootState } from '@/store'
+import { getAllCareer } from '@/store/api/get-allCareer-slice'
+import { getAllCityByStateId, resetCityDataByStateId } from '@/store/api/get-allCity-byStateId-slice'
+import { getAllProgramByCareerId, resetProgramDataByCareerId } from '@/store/api/get-allprogram-byCareerId-slice'
+import { getAllState } from '@/store/api/get-allState-slice'
+import { submissionForAdmission } from '@/store/submission/admission-submission-slice'
+import { getStoredGclid } from '@/utils/gclid'
+import { basePath } from '@/utils/assetPath'
 
 interface SelectFieldProps {
   name: string
@@ -36,8 +37,8 @@ function SelectField({ name, label, value, loading, error, options, onChange, on
         <option value="">
           {loading ? `Loading ${label.toLowerCase()}...` : error ? `Unable to load ${label.toLowerCase()}` : label}
         </option>
-        {options.map((opt) => (
-          <option key={opt.value} value={opt.value}>
+        {options.map((opt, idx) => (
+          <option key={`${opt.value ?? idx}-${idx}`} value={opt.value}>
             {opt.label}
           </option>
         ))}
@@ -53,11 +54,28 @@ function SelectField({ name, label, value, loading, error, options, onChange, on
 
 export default function AdmissionsForm() {
   const dispatch = useDispatch<AppDispatch>()
-  const { allStateData: states, isLoading: stateLoading, isError: stateError } = useSelector((s: RootState) => s.getAllStateData)
-  const { allCareerData: careers, isLoading: careerLoading, isError: careerError } = useSelector((s: RootState) => s.getAllCareerData)
-  const { getCityDataByStateId: cities, isLoading: cityLoading, isError: cityError } = useSelector((s: RootState) => s.getAllCityByStateId)
-  const { getProgramDataByCareerId: programs, isLoading: programLoading, isError: programError } = useSelector((s: RootState) => s.getAllProgramByCareerIdData)
-  const { isLoading: isSubmitting, isError: submitError } = useSelector((s: RootState) => s.createEnquiryForAddmission)
+  const statesState = useSelector((s: RootState) => s.getAllStateData)
+  const careersState = useSelector((s: RootState) => s.getAllCareerData)
+  const citiesState = useSelector((s: RootState) => s.getAllCityByStateId)
+  const programsState = useSelector((s: RootState) => s.getAllProgramByCareerIdData)
+  const submissionState = useSelector((s: RootState) => s.createEnquiryForAddmission)
+
+  const states = Array.isArray(statesState?.allStateData) ? statesState.allStateData : []
+  const careers = Array.isArray(careersState?.allCareerData) ? careersState.allCareerData : []
+  const cities = Array.isArray(citiesState?.getCityDataByStateId) ? citiesState.getCityDataByStateId : []
+  const programs = Array.isArray(programsState?.getProgramDataByCareerId) ? programsState.getProgramDataByCareerId : []
+
+  const stateLoading = Boolean(statesState?.isLoading)
+  const careerLoading = Boolean(careersState?.isLoading)
+  const cityLoading = Boolean(citiesState?.isLoading)
+  const programLoading = Boolean(programsState?.isLoading)
+  const isSubmitting = Boolean(submissionState?.isLoading)
+
+  const stateError = statesState?.isError ?? null
+  const careerError = careersState?.isError ?? null
+  const cityError = citiesState?.isError ?? null
+  const programError = programsState?.isError ?? null
+  const submitError = submissionState?.isError ?? null
 
   const [careerId, setCareerId] = useState('')
   const [programId, setProgramId] = useState('')
@@ -103,7 +121,6 @@ export default function AdmissionsForm() {
     )
 
     if (submissionForAdmission.fulfilled.match(result)) {
-      const basePath = import.meta.env.BASE_URL.replace(/\/+$/, '')
       window.location.assign(`${basePath}/thank-you?submitted=1`)
     }
   }
@@ -135,7 +152,10 @@ export default function AdmissionsForm() {
             value={careerId}
             loading={careerLoading}
             error={careerError}
-            options={careers.map((c) => ({ value: c.academicCareerId, label: c.description }))}
+            options={careers.map((c: any) => ({
+              value: c.academicCareerId ?? c.id,
+              label: c.description ?? c.name,
+            }))}
             onChange={handleCareerChange}
             onRetry={() => void dispatch(getAllCareer())}
           />
@@ -146,7 +166,10 @@ export default function AdmissionsForm() {
             disabled={!careerId}
             loading={programLoading}
             error={programError}
-            options={programs.map((p) => ({ value: p.academicProgramId, label: p.name }))}
+            options={programs.map((p: any) => ({
+              value: p.academicProgramId ?? p.id,
+              label: p.name ?? p.description,
+            }))}
             onChange={setProgramId}
             onRetry={() => void dispatch(getAllProgramByCareerId(careerId))}
           />
@@ -159,7 +182,10 @@ export default function AdmissionsForm() {
             value={stateId}
             loading={stateLoading}
             error={stateError}
-            options={states.map((s) => ({ value: s.coreStateId, label: s.name }))}
+            options={states.map((s: any) => ({
+              value: s.coreStateId ?? s.id ?? s.stateId,
+              label: s.name ?? s.description,
+            }))}
             onChange={handleStateChange}
             onRetry={() => void dispatch(getAllState())}
           />
@@ -170,7 +196,10 @@ export default function AdmissionsForm() {
             disabled={!stateId}
             loading={cityLoading}
             error={cityError}
-            options={cities.map((c) => ({ value: c.coreCityId, label: c.name }))}
+            options={cities.map((c: any) => ({
+              value: c.coreCityId ?? c.id ?? c.cityId,
+              label: c.name ?? c.description,
+            }))}
             onChange={setCityId}
             onRetry={() => void dispatch(getAllCityByStateId(stateId))}
           />
@@ -201,3 +230,4 @@ export default function AdmissionsForm() {
     </aside>
   )
 }
+

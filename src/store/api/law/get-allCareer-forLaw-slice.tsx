@@ -18,7 +18,7 @@ export const getAllCareerByCourseNameForLaw = createAsyncThunk<any>(
   async (_, { rejectWithValue }) => {
     try {
       const response = await coreServicesApi.get(
-        `api/crm/public/filteredCareerProgram/careers/law`,
+        `api/crm/public/filteredCareerProgram/careers/btech-cs`,
       );
       return response.data;
     } catch (error: any) {

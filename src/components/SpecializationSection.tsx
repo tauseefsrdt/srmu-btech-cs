@@ -1,8 +1,6 @@
 'use client'
 
-import { useDispatch, useSelector } from 'react-redux'
-import type { AppDispatch, RootState } from '../store'
-import { selectSpecialization } from '../store/uiSlice'
+import { useState } from 'react'
 
 const specializations = [
   {
@@ -40,10 +38,7 @@ const interests = [
 ]
 
 function SpecializationSection() {
-  const dispatch = useDispatch<AppDispatch>()
-  const selectedSpecialization = useSelector(
-    (state: RootState) => state.ui.selectedSpecialization,
-  )
+  const [selectedSpecialization, setSelectedSpecialization] = useState<number | null>(null)
 
   return (
     <section className="section specialization-section wp" id="match">
@@ -61,7 +56,7 @@ function SpecializationSection() {
               aria-pressed={selectedSpecialization === index}
               className={selectedSpecialization === index ? 'on' : ''}
               key={interest}
-              onClick={() => dispatch(selectSpecialization(index))}
+              onClick={() => setSelectedSpecialization(index)}
               type="button"
             >
               {interest}

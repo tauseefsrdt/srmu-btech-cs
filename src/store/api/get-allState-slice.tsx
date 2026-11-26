@@ -18,7 +18,7 @@ export const getAllState = createAsyncThunk<any, void, { rejectValue: string }>(
   async (_, { rejectWithValue }) => {
     try {
       const response = await coreServicesApi.get(
-        `api/crm/public/filteredCareerProgram/careers/law`,
+        `api/crm/public/core/getAllActiveState`,
       );
       return response.data;
     } catch (error: any) {
