@@ -343,7 +343,7 @@ self.__SERVER_FILES_MANIFEST={
     "_originalRedirects": [
       {
         "source": "/",
-        "destination": "/engineering",
+        "destination": "/engineering/",
         "basePath": false,
         "permanent": false
       },

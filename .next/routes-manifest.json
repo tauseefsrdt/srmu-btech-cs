@@ -7,7 +7,7 @@
   "redirects": [
     {
       "source": "/",
-      "destination": "/engineering",
+      "destination": "/engineering/",
       "basePath": false,
       "statusCode": 307,
       "regex": "^(?!/engineering/_next)/(?:/)?$"

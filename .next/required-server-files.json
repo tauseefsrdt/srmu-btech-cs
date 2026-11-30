@@ -343,7 +343,7 @@
     "_originalRedirects": [
       {
         "source": "/",
-        "destination": "/engineering",
+        "destination": "/engineering/",
         "basePath": false,
         "permanent": false
       },
